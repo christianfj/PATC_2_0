@@ -14,6 +14,14 @@ authors:
 license: MIT
 repository-code: "https://github.com/christianfj/PATC_2_0"
 url: "https://www.wormbuilder.org/patc/"
+doi: 10.5281/zenodo.24920358
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24920359
+    description: "Version 1.1.0"
+  - type: doi
+    value: 10.5281/zenodo.24920358
+    description: "All versions (always the latest)"
 abstract: >-
   A Shiny app and the PATC program (Pascal source, compiled for Linux and macOS) that find periodic A/T clusters (PATCs) in DNA:
   non-coding sequence with clusters of A or T about every 10 bp, associated with germline expression in C. elegans, which helps

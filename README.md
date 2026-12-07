@@ -12,6 +12,7 @@ PATC values for the genes of the *C. elegans* genome.
 * **Online version:** [www.wormbuilder.org/patc](https://www.wormbuilder.org/patc/) (hosted by the laboratory; it may be retired without notice,
   so this repository is the permanent way to use the tool).
 * **Downloads of the app** (precomputed tables), with a permanent DOI: [10.5281/zenodo.24769891](https://doi.org/10.5281/zenodo.24769891)
+* **This software, with the Docker images:** [10.5281/zenodo.24920358](https://doi.org/10.5281/zenodo.24920358) (all versions)
 
 ## Who made it
 Developed by **Amhed M. Vargas-Velazquez** in the Frøkjær-Jensen laboratory (KAUST). The app wraps a Pascal program written in 2015. This copy keeps
@@ -95,5 +96,8 @@ Questions about the method or the tool: Christian Frøkjær-Jensen, <christianfj
 Gallery apps of the Shiny project were the inspiration; the deployment scheme follows Jacques Serizay's [RegAtlas](https://github.com/js2264/RegAtlas).
 
 ## Citation
-Please cite the papers above. GitHub's "Cite this repository" (from `CITATION.cff`) gives the Cell 2016 reference. The Zenodo DOI of this repository's own
-archive will be added here when it is released.
+Please cite the papers above. GitHub's "Cite this repository" (from `CITATION.cff`) gives the Cell 2016 reference.
+
+To cite the software itself (the version that you used, with the Docker image archived next to it):
+* version 1.1.0 (released 2026-12-07): [10.5281/zenodo.24920359](https://doi.org/10.5281/zenodo.24920359)
+* all versions (this DOI always points to the latest): [10.5281/zenodo.24920358](https://doi.org/10.5281/zenodo.24920358)
