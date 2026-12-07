@@ -45,6 +45,15 @@ wait_for("document.querySelector('#inc') && document.querySelector('#inc').inner
 check(grepl("AT phasing of DNA input", ev("document.querySelector('#inc').innerText")), "the colored sequence (AT phasing of DNA input) is shown")
 shot("1_analysis_pasted.png")
 
+# 1b. A pasted sequence over the 50 Kb limit is refused by the server (the browser does not enforce it); a bad threshold too
+invisible(ev("var t = '>long\\n' + 'ACGT'.repeat(15000); $('#text').val(t); Shiny.setInputValue('text', t); true")); Sys.sleep(1)
+invisible(ev("$('#action2').click(); true")); Sys.sleep(3)
+check(grepl("longer than 50 Kb", ev("document.querySelector('#shiny-notification-panel').innerText")), "a pasted sequence of 60,000 bases is refused with a message")
+check(grepl("3776", ev("document.querySelector('#table2').innerText")), "the result of the previous sequence is still shown")
+invisible(ev("Shiny.setInputValue('text', '>x\\nACGTACGTAAAATTTT'); Shiny.setInputValue('thres', '60; touch /tmp/PWNED'); $('#action2').click(); true")); Sys.sleep(3)
+check(grepl("whole number", ev("document.querySelector('#shiny-notification-panel').innerText")), "a threshold that is not a number is refused with a message")
+invisible(ev("Shiny.setInputValue('thres', 60); true"))
+
 # 2. Analysis, FASTA file upload (the second demo file)
 invisible(ev("Array.from(document.querySelectorAll('a')).find(a => a.innerText.trim() == 'Fasta Input').click(); true")); Sys.sleep(1)
 root <- b$DOM$getDocument()$root$nodeId

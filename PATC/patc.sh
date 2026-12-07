@@ -4,6 +4,11 @@ if [ "$#" -ne 4 ]; then
   exit 1
 fi
 
+#The arguments end up in commands and file names, so refuse anything but plain values
+case "$1" in ""|*[!A-Za-z0-9_-]*) echo "Invalid directory name" >&2; exit 1;; esac
+case "$2" in ""|*[!0-9]*) echo "Threshold must be a whole number" >&2; exit 1;; esac
+case "$3" in B|0) ;; *) echo "Balanced flag must be B or 0" >&2; exit 1;; esac
+case "$4" in 0|1) ;; *) echo "Flag-type must be 0 or 1" >&2; exit 1;; esac
 
 #Move to temporary directory
 cd PATC/users/"${1}" || exit

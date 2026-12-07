@@ -266,6 +266,9 @@ library(Biostrings)
     ###Observer of submit button in fasta input
     ##The whole structure of this function is to A) retrieve user inputs, B)System call to PATC algorithm, C) get back output and place them into ui
     observeEvent(input$action1, { 
+      req(input$file)
+      thres = valid_threshold(input$thres)
+      if(is.null(thres)){showNotification("The phasing threshold must be a whole number between 1 and 99.", type="error"); return()}
       strfile=input$file
       path=strfile$datapath
       if(input$flabal2){ ###Blanced flag
@@ -277,7 +280,7 @@ library(Biostrings)
       
       ####New format of sh
       ##patc.sh directory_id treshold balanced_flag type_flag
-      system(paste("sh PATC/patc.sh",session_id,input$thres, balflag,0)) 
+      system(paste("sh PATC/patc.sh",session_id,thres, balflag,0)) 
       
       output$table1 = DT::renderDataTable(DT::datatable({
        makett()
@@ -372,6 +375,14 @@ library(Biostrings)
       #write(">DNA_input",paste("PATC/users/",session_id,"/file.fasta", sep=""))
       #write(input$text,paste("PATC/users/",session_id,"/file.fasta", sep=""),append= TRUE)
       
+      thres = valid_threshold(input$thres)
+      if(is.null(thres)){showNotification("The phasing threshold must be a whole number between 1 and 99.", type="error"); return()}
+      ##The limit is stated on the page; the browser does not enforce it, so it is checked here
+      if(count_pasted_bases(input$text) > MAX_PASTED_BASES){
+        showNotification(paste0("The pasted sequence is longer than ", MAX_PASTED_BASES/1000, " Kb. Please paste a shorter sequence."), type="error")
+        return()
+      }
+      
       write(gsub(",", "",input$text,fixed = TRUE),paste("PATC/users/",session_id,"/file.fasta", sep=""))
       
       if(input$flabal){ ###Blanced flag
@@ -380,7 +391,7 @@ library(Biostrings)
       
       ####New format of sh
       ##patc.sh directory_id treshold balanced_flag type_flag
-      system(paste("sh PATC/patc.sh",session_id,input$thres, balflag,1)) 
+      system(paste("sh PATC/patc.sh",session_id,thres, balflag,1)) 
       
       output$table2 = DT::renderDataTable(DT::datatable({
        makett()
@@ -402,8 +413,8 @@ library(Biostrings)
            
            bseq=DNAString(gsub(pattern="\n",replacement="",x=toupper(inseq)))
            
-           dists=dist(start(matchPattern("WWWW",bseq, fixed=FALSE)))
-           vals=table(dists)
+           ##Same as table(dist(starts)) but without the memory that dist() needs (see R/helpers.R)
+           vals=pair_distance_table(start(matchPattern("WWWW",bseq, fixed=FALSE)))
            freqAT= as.integer(vals)
            xas=as.integer(names(vals))
            freqPAT = data.frame(BPseparation=xas[-c(1:5)], Ocurrences=freqAT[-c(1:5)])

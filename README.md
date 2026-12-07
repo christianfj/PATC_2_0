@@ -54,13 +54,35 @@ User -> `ui.R` -> `server.R` -> `PATC/patc.sh` -> `NewPATC052115Balanced` (compi
 
 ## Tests
 `tests/pipeline/pipeline_check.sh <app folder>` runs 24 cases through `patc.sh` and compares every output file with `tests/pipeline/expected`.
-`tests/browser/browser_check.R` drives the app in headless Chrome (16 checks: the pages, a pasted and an uploaded sequence, the interactive plot, the links).
+`tests/unit/helpers_check.R` checks the input validation and the periodicity calculation (30 checks; see "Security fixes").
+`tests/browser/browser_check.R` drives the app in headless Chrome (19 checks: the pages, a pasted and an uploaded sequence, the refusal of over-long
+sequences and non-numeric thresholds, the interactive plot, the links).
 The Docker build runs the first; `docker exec patc patc-check` repeats it.
 
 ## What changed in this copy
 Google Analytics and the dead genome-browser code (igv) were removed; downloads point to the Zenodo archive instead of an Amazon bucket that is being closed;
 the About tab was rewritten (past tense, credits, spelling); `CITATION.cff`, `.zenodo.json`, the Dockerfile, the tests and this README were added.
-The algorithm and its output are unchanged.
+The algorithm and its output are unchanged, except for the security fixes below, which do not change any result.
+
+## Security fixes (version 1.1.0)
+A code review of the published app found two problems, both fixed here:
+1. **Shell command injection.** The phasing threshold was put into a shell command as sent by the browser. The slider offers only whole numbers, but a
+   crafted request could send text that the shell would run. The server now accepts only a whole number from 1 to 99 (`R/helpers.R`), and `PATC/patc.sh`
+   also refuses any argument that is not a plain value.
+2. **A long pasted sequence could crash the server.** The "50 Kb" limit existed only on the web page. The A/T spacing plot computed all pairwise
+   distances between A/T positions, which needs about 10 GB of memory for 50 kb of pure A/T. The server now enforces the 50 Kb limit, and the distance
+   counts are computed with a Fourier transform that gives exactly the same numbers (tested on 47 random sequences and both demo sequences, including the
+   periodicity reported) using almost no memory.
+
+## Known issues (not fixed)
+The review also found the following; none affects the results.
+* The phasing-threshold slider has the same internal name (`thres`) on the "Sequence Input" and "Fasta Input" tabs. Shiny uses only the first, so the
+  slider on the FASTA tab probably has no effect (the one on the sequence tab is used for both).
+* The table of 20,000 genes is read again at every visit (slow start); `ggvis` (Interactive tab) is no longer actively developed; about 80 lines of
+  commented-out code remain; clicking the FASTA button without choosing a file writes an error to the log.
+* FASTA uploads are accepted up to 300 MB, while the Pascal program is set up for sequences up to 1,000,000 bases.
+* piRNAi (a separate repository) has no comparable problems, but its five cluster designs are near-copies of one block of code, and the GenBank file
+  is written when the download button is drawn, so after a failed second design the download can still offer the previous gene's file.
 
 ## Licence
 MIT, see [LICENSE](LICENSE).

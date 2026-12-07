@@ -50,6 +50,7 @@ RUN useradd --create-home --uid 1000 app
 WORKDIR /app
 
 COPY LICENSE README.md CITATION.cff ui.R server.R /app/
+COPY R /app/R
 COPY www /app/www
 COPY PATC /app/PATC
 COPY tests /app/tests
