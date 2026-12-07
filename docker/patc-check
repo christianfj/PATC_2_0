@@ -1,0 +1,5 @@
+#!/bin/sh
+# Checks the PATC program and the app in this container: the 24 pipeline cases against the shipped program's results.
+# Usage:  docker exec <container> patc-check
+set -eu
+sh /app/tests/pipeline/pipeline_check.sh /app

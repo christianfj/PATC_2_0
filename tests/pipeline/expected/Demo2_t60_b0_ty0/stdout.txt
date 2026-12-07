@@ -1,0 +1,39 @@
+Output File Prefix [e.g. "OutFile"]? : WORKDIR/PATC/users/Demo2_t60_b0_ty0/file_PATC
+Bin Size?1000000
+Score Threshold for phasing (e.g., 100)? :  6.0000000000000000E+001
+Random Number Seed? ("0" for no randomization) : 0
+Scramble the sequence ("-1": Sequence will be scrambled, "+1": Normal : 1
+Describe this experiment: "Phasing"
+Todays Date? : "Date"
+What Time is it? : "Time"
+Filter window start n bases upstream of phasing (e.g. "+150")0
+Filter window start n bases downstream of phasing (e.g. "+150")0
+Other Options?
+
+" C " : Center Off [C. elegans]
+" S " : Separation array (limit to phased regions)
+" T " : Separation array (Thorough-all regions)
+" R " : Reflect CP Array
+" N " : Numerical Array
+" H " : SuperSensitive
+" X " : SNP Array
+" L " : Only include lower case for separation array
+" J " : Only include lower case sequences separated by at least one upper case for separation array
+" K " : Exclude lower case sequences separated by at least one upper case for separation array
+" F " : Filter Array: Generate .Num File filtered to contain ns exept where sequence has above-threshold phasing
+" B " : Balance Mode: Balance possible high score in AA/TT-rich regions by subtracting off scores on opposite side of helix
+
+******************
+Ready to Go
+Beginning BigSeq Routine
+WORKDIR/PATC/users/Demo2_t60_b0_ty0/file_PATCpatc
+Files about to be opened
+Setting Up Representation Index
+Setting Up Possibility Index
+About to start loop
+>smu-1_unspliced8250	8250	4160	 5.0424242424242427E-001
+Finished WORKDIR/PATC/users/Demo2_t60_b0_ty0/file.fasta
+*******************
+Sequence File Name [e.g. ***.seq]? : (q=quit) 
+All Done
+exit 0
