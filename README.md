@@ -1,112 +1,77 @@
-# PATC shiny app
+# PATC: periodic A/T clusters in DNA sequences (a Shiny app for *C. elegans* transgene design)
 
-This project represents the first stage of the integration of bioinformatic tools for the enhancement of *C. elegans* transgenesis. Here, we implement a user interface for the deployment of an algorithm written in Pascal as well as visualization tools.
+A Shiny app that finds **periodic A/T clusters (PATCs)** in a DNA sequence. PATCs are A/T-rich stretches with a ~10 bp spacing that are common in the
+non-coding regions of germline genes in *C. elegans* and that help transgenes to escape silencing in the germline. You paste (or upload) a sequence;
+the app reports how much of it is in phase, shows the A/T spacing and its periodicity, and colors the sequence. A second page shows precomputed
+PATC values for the genes of the *C. elegans* genome.
 
-## General description
+* **Papers:** Frøkjær-Jensen, C. et al. (2016). *An abundant class of non-coding DNA can prevent stochastic gene silencing in the C. elegans germline.*
+  Cell 166:343-357 ([doi:10.1016/j.cell.2016.05.072](https://doi.org/10.1016/j.cell.2016.05.072)). The original PATC algorithm: Fire, A., Alcazar, R. and
+  Tan, F. (2006) Genetics 173:1259-1273 ([doi:10.1534/genetics.106.057364](https://doi.org/10.1534/genetics.106.057364)). PATCs in extrachromosomal arrays:
+  Aljohani, M.D. et al. (2020) Nat Commun 11, 6300 ([doi:10.1038/s41467-020-19898-0](https://doi.org/10.1038/s41467-020-19898-0)).
+* **Online version:** [www.wormbuilder.org/patc](https://www.wormbuilder.org/patc/) (hosted by the laboratory; it may be retired without notice,
+  so this repository is the permanent way to use the tool).
+* **Downloads of the app** (precomputed tables), with a permanent DOI: [10.5281/zenodo.24769891](https://doi.org/10.5281/zenodo.24769891)
 
-Periodic A/T Clusters, or PATCs, are common DNA structures seen in the genome of *C. elegans* particularly in the non-coding regions of germline genes. 
+## Who made it
+Developed by **Amhed M. Vargas-Velazquez** in the Frøkjær-Jensen laboratory (KAUST). The app wraps a Pascal program written in 2015. This copy keeps
+his history and is archived for the scientific record by Christian Frøkjær-Jensen. Changes are listed under "What changed in this copy".
 
-Recently, PATCs have been used to allow the germline expression of foreign genes (trans-genes) in *C. elegans* demonstrating this way the importance and usability of PATCs as tools for streamlined transgenesis.
+## Run it with Docker (no R, no Pascal compiler needed)
+```sh
+docker run -d --name patc -p 3838:3838 ghcr.io/christianfj/patc_2_0:latest      # then open http://localhost:3838
+docker exec patc patc-check                                                      # optional: repeats 24 reference cases
+```
+Step by step: [docs/QUICKSTART.md](docs/QUICKSTART.md). The image compiles the Pascal program from `source/` with Free Pascal 3.2.2, so it runs on
+Intel/AMD and Apple Silicon/ARM alike. The build fails unless 24 cases (both demo sequences, three thresholds, both algorithms, both display modes) reproduce
+the results of the originally shipped x86-64 program. (On ARM the program prints one constant, 1.0, with fewer digits in two unused columns of one output file;
+the tests normalize that.) The base image is pinned by digest, the CRAN packages by a dated snapshot, and it runs without root.
 
-PATCs are difficult to detect by human eye; fortunately, there is a plethora of computational algorithms that can be used to detect these structures. In this project, we make use of an old (but surprisingly fast) program that has been written in the programming language Pascal. In order to facilitate the use of this program, we have deployed a shinny app that transforms user inputs into the appropiate format for the program and viceversa. 
+## Run it yourself
+You need R (4.x), `awk`, `perl`, `fold`, `tr` and a Pascal compiler (`fpc`). `Biostrings` is a Bioconductor package.
 
-This shiny app was orginially deployed [within KAUST](https://wormbuilder.kaust.edu.sa/) thanks to the aid of the IT Linux and Advanced Platforms team. Nowadays, the app is hosted and powered via the Amazon Web Services (AWS) and can be accesed at [https://wormbuilder.dev/PATC/](https://wormbuilder.dev/PATC/).
+```r
+install.packages(c("shiny", "shinythemes", "ggvis", "ggplot2", "DT", "shinyWidgets", "Cairo", "BiocManager"))
+BiocManager::install("Biostrings")
+```
+```sh
+git clone https://github.com/christianfj/PATC_2_0
+cd PATC_2_0/source && fpc NewPATC052115Balanced.pas && mv NewPATC052115Balanced ../PATC/ && cd ..
+R -e "shiny::runApp('.', host = '127.0.0.1', port = 5100)"     # then open http://127.0.0.1:5100
+```
+The repository also contains a precompiled x86-64 Linux binary; on other systems compile as above. `PATC/` must be writable: the app keeps a temporary
+folder per visit in `PATC/users/` and removes it at the end of the visit.
 
+## How it works
+User -> `ui.R` -> `server.R` -> `PATC/patc.sh` -> `NewPATC052115Balanced` (compiled Pascal) -> `server.R` -> `ui.R` -> User
 
-## Structure of the application
+* `ui.R`, `server.R`: the interface and the calls to the program.
+* `PATC/patc.sh`: shell script that runs the Pascal program in the visit's temporary folder.
+* `PATC/PATCsGenesChristianData.tsv`: gene information and PATC values (data of Frøkjær-Jensen et al., 2016) for the Interactive page.
+* `source/NewPATC052115Balanced.pas`: the program, with the "balanced" PATC algorithm (it subtracts off-helical A/T spacings to reduce false positives
+  in repeats and A/T-rich genomes).
+* `www/`: the busy animation.
 
-The core of the program recides in a R shinny app that is divided into a server.R and ui.R code. While the ui handles the user queries, the server computes them and executes system calls for the pascal code.
+## Tests
+`tests/pipeline/pipeline_check.sh <app folder>` runs 24 cases through `patc.sh` and compares every output file with `tests/pipeline/expected`.
+`tests/browser/browser_check.R` drives the app in headless Chrome (16 checks: the pages, a pasted and an uploaded sequence, the interactive plot, the links).
+The Docker build runs the first; `docker exec patc patc-check` repeats it.
 
-Basic processing diagram:
+## What changed in this copy
+Google Analytics and the dead genome-browser code (igv) were removed; downloads point to the Zenodo archive instead of an Amazon bucket that is being closed;
+the About tab was rewritten (past tense, credits, spelling); `CITATION.cff`, `.zenodo.json`, the Dockerfile, the tests and this README were added.
+The algorithm and its output are unchanged.
 
-User -> ui.R -> server.R -> NewPATC052115Balanced (compiled Pascal program) -> server.R -> ui.R -> User
+## Licence
+MIT, see [LICENSE](LICENSE).
 
-The communication between the server.R code and the Pascal program is mediated by a single shell script acting in temporary directory created by the shiny app. Upon disconection, the folder is removed automatically.  In addition, there is extra files that helps the user to browse pre-computed PATC values.
-
-Additionally, the PATC app show a genome browser that relies on a custom modified version of the [igv javascript](https://github.com/igvteam/igv.js/) 2.5.5 .
-
-**Directory structure**
-
-**root**
-*   server.R
-*   ui.R
-*   **www** `Folder containing web sources accesible to the shiny app`
-*   *   elegans3.gif `Small gif that is displayed while the server is busy`
-*   *   igv.html `HTML script that calls and defines tracks for the genome browser. Please modify if different tracks are needed`
-*   *   igv.min_all-features.js `Javascript modified for adhoc display of labelings. For specific igv pop-overs, the igv.html file was modified instead`
-*  **PATC**     `Directory for computation and system calls. It **must** have rw privileges for the working user`
-*  *    PATCsGenesChristianData.tsv `File that contains gene info as well as their PATC values. Christian Froek-jaer Jensen kindly provided the data. See his 2016 paper for more info.`
-*  *    patc.sh    `Shell script to handle Pascal code. Receives input from console within R via a "system" command`
-*  *    user folder    `Directory that contains temporary folders for each connected user; it won't be there till the code runs sucessfully at least once`
-*  *    NewPATC052115Balanced    `Unix x86 compiled Pascal script. In case of running in other operative system, the script has to be recompiled (see below)`
-*  **source** `Only needed if running not in an Unix based system.`
-*   *   NewPATC052115Balanced.pas   `Pascal script to be compiled`
-
-## Dependencies
-**R**
-
-While the program has been succesfully tested in R 3.6.1 (2019-07-05, and later versions) on a x86_64-pc-linux-gnu platform, the application should work fine in any other version as long as the following libraries are succesfully installed:
-*   install.packages("shiny")
-*   install.packages("shinythemes")
-*   install.packages("ggvis")
-*   install.packages("ggplot2")
-*   install.packages("DT")
-*   install.packages("shinyWidgets")
-*   install.packages("Cairo")
-*   install.packages("Biostrings")
-
-**Shell**
-
-`Programs already installed in most common unix distributions`
-*  awk
-*  perl
-
-
-`Any program to compile Pascal code such as fpc`
-
-*   [fpc](https://www.freepascal.org/)
-
-## Installation procedure
-
-Please first make sure to have installed R along with all its dependencies in your working enviroment. Similarly, make sure to have installed a compiler of pascal code. In the following lines, *fpc* has been used but any other compiler should do just fine.
-
-1. Copy or clone the contents of this git in to a new directory
-
-`git clone https://github.com/AmhedVargas/PATC_2_0.git`
-
-`cd PATC_2_0/`
-
-2. Compile Pascal code and move to main PATC directory
-
-`cd source/`
-
-`fpc NewPATC052115Balanced.pas`
-
-`mv NewPATC052115Balanced ../PATC/`
-
-`cd ..`
-
-2. (Optional) Change the rw privilegies of PATC directory if needed
-
-`chmod 777 PATC/`
-
-3. Deploy shiny server
-
-The final app should be looking something like [this](https://wormbuilder.dev/PATC/)
-
-
-## Troubleshout
-
-Please feel free to [e-mail me](mailto:amhed.velazquez@kaust.edu.sa) for any question, doubt or error in the app.
+## Contact
+Questions about the method or the tool: Christian Frøkjær-Jensen, <christianfj@gmail.com>. Questions about the code: Amhed M. Vargas-Velazquez,
+<amhed.velazquez@kaust.edu.sa>.
 
 ## Acknowledgements
-
-Different public available shiny apps from the [R-studio shiny gallery](https://shiny.rstudio.com/gallery/) were source of inspiration in the development of this app. Similarly, the deployment of the app used a similar schema seen in Jacques Serizay's [RegAtlas](https://github.com/js2264/RegAtlas); the deployment and construction of the app greatly benefited from its dcoumentaion. 
-All the templates, libraries, and programs used to produce this site are under the MIT and GNU licenses.
-
-## The PATC algorithm
-Andrew Fire et al. (2006) developed the original PATC algorithm. This server uses a modified "balanced" PATC algorithm (Frøkjær-Jensen et al., 2016). This app acts only as a front-end for the PATC algorihtm which runs in the background. For a proper description of how it works, see Fire et al. 2006 paper.
+Gallery apps of the Shiny project were the inspiration; the deployment scheme follows Jacques Serizay's [RegAtlas](https://github.com/js2264/RegAtlas).
 
 ## Citation
-Aljohani, M.D., El Mouridi, S., Priyadarshini, M. et al. Engineering rules that minimize germline silencing of transgenes in simple extrachromosomal arrays in *C. elegans*. Nat Commun 11, 6300 (2020). [DOI](https://doi.org/10.1038/s41467-020-19898-0)
-[Article](https://www.nature.com/articles/s41467-020-19898-0)
+Please cite the papers above. GitHub's "Cite this repository" (from `CITATION.cff`) gives the Cell 2016 reference. The Zenodo DOI of this repository's own
+archive will be added here when it is released.
