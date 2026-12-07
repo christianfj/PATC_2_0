@@ -78,15 +78,8 @@ shinyUI(
                           border-left-color: transparent;
                           border-right-color: transparent}
                "),
-    includeHTML("www/ga.html"),
     #Call busy indicator on top of all tabs.
     busyIndicator(),
-    #script to renew igv browser everytime a tab is changed. This solves issue regarding Nan positioning when browser is not in main tab.
-    tags$script("
-                     Shiny.addCustomMessageHandler('igvstat-change', function(panel) {
-                     igv.visibilityChange()
-                     });
-                                 "),
     ######Main tab pages coded in a navbarPage######
     navbarPage(
       title=actionLink("link_to_tabpanel_title", HTML("<b>PATC app</b>")),
@@ -132,11 +125,11 @@ shinyUI(
                                             "<font size=\"2\">",
                                             "<b><sup>1</sup>: Threshold</b> =<br> 60 <b>-></b> ~ 1% Phasing in random DNA<br>95 <b>-></b> ~ .001% Phasing in random DNA<br>
                                        Fire <i>et al</i>. (2006)<br>"),
-                                        HTML("<p align=\"justify\"><b><sup>2</sup>:</b> The balanced algorithm (Frøkjær-Jensen <i>et al</i>., 2016) substracts
+                                        HTML("<p align=\"justify\"><b><sup>2</sup>:</b> The balanced algorithm (Frøkjær-Jensen <i>et al</i>., 2016) subtracts
                                        \"off-helical\" A<sub>n</sub>/T<sub>n</sub> signals in an effort to reduce false positive PATC signals in repeat regions and 
                                        A/T rich genomes.</p>"),
                                         HTML("<p align=\"justify\"><b><sup>3</sup>:</b> Display histogram of frequencies between A/T<sub>4</sub> motifs and highest 
-                                        signals periodicty (for the first 20bp) calculated via a Fourier transform.</p>",
+                                        signals periodicity (for the first 20bp) calculated via a Fourier transform.</p>",
                                              "</font>"),
                                         hr(),
                                         DT::dataTableOutput("table2"),
@@ -175,11 +168,11 @@ shinyUI(
                                             "<font size=\"2\">",
                                             "<b><sup>1</sup>: Threshold</b> =<br> 60 <b>-></b> ~ 1% Phasing in random DNA<br>95 <b>-></b> ~ .001% Phasing in random DNA<br>
                                        Fire <i>et al</i>. (2006)<br>"),
-                                        HTML("<p align=\"justify\"><b><sup>2</sup>:</b> The balanced algorithm (Frøkjær-Jensen <i>et al</i>., 2016) substracts
+                                        HTML("<p align=\"justify\"><b><sup>2</sup>:</b> The balanced algorithm (Frøkjær-Jensen <i>et al</i>., 2016) subtracts
                                        \"off-helical\" A<sub>n</sub>/T<sub>n</sub> signals in an effort to reduce false positive PATC signals in repeat regions and 
                                        A/T rich genomes.</p>"),
                                         # HTML("<p align=\"justify\"><b><sup>3</sup>:</b> Display histogram of frequencies between A/T<sub>4</sub> motifs and highest 
-                                        # signals periodicty (for the first 20bp) calculated via a Fourier transform.</p>",
+                                        # signals periodicity (for the first 20bp) calculated via a Fourier transform.</p>",
                                         #      ""),
                                         HTML("</font><b>Please note that the results are reported in bins of 1 megabase in length. For fasta files of length greater than 1MB, consecutive windows will be reported.</b>"),
                                         hr(),
@@ -212,13 +205,6 @@ shinyUI(
                                   )
                          )
                  ),
-        ####Genome browser tab
-        tabPanel("Genome Browser",
-                     HTML("<h1>PATC signal across the <i>C. elegans</i> genome<br></h1> "),
-                     h4(""),
-                     tags$head(tags$script(src ="igv.min_all-features.js")),
-                     includeHTML("www/igv.html")
-        ),
         
         
 		tabPanel("Background",
@@ -246,9 +232,6 @@ shinyUI(
                       to enhance the study of PATCs in <i>C. elegans</i> and other organisms:<br>An "),
 		             actionLink("link_to_tabpanel_interactive", "interactive"),
 		             HTML(" overview of pre-calculated PATC values for all <i>C. elegans</i> protein-coding genes.
-                      <br>A "),
-		             actionLink("link_to_tabpanel_genome_browser", "genome browser"),
-		             HTML(" with a continuous track of PATCs values.
                       <br>An online "),
 		             actionLink("link_to_tabpanel_analysis", "analysis"),
 		             HTML(" web service that calculates the PATC value of arbitrary DNA sequences. 
@@ -269,25 +252,22 @@ shinyUI(
 		
 		
 		
-		###Software panel: please do update links if any of them are down.
+		###Software panel: the files are archived on Zenodo (10.5281/zenodo.24769891); the links below point to that record.
         tabPanel("Software",
                  mainPanel(
                  h1("Download the PATC algorithm"),
-                 #HTML("If required, use \"worm\" as password."),
+                 HTML("<p align=\"justify\">All files below are archived on Zenodo with a permanent DOI,
+                      <a href=\"https://doi.org/10.5281/zenodo.24769891\">10.5281/zenodo.24769891</a>. The same record also holds the <i>C. elegans</i> reference genome (WS245) and the
+                      annotation tracks (PATC density, long genes, WormBase transcripts) that the former genome browser tab displayed.</p>"),
                  h3("Software"),
-                 #HTML("<h4><a href=\"https://exrcsdrive.kaust.edu.sa/exrcsdrive/index.php/s/COn5idUy2PgUnSp\">PATC 2006 for mac</a></h4>"),
-                 #HTML("<h4><a href=\"https://exrcsdrive.kaust.edu.sa/exrcsdrive/index.php/s/2Hq0PNjmcAVajQZ\">PATC 2006 for linux</a></h4>"),
-                 #HTML("<h4><a href=\"https://exrcsdrive.kaust.edu.sa/exrcsdrive/index.php/s/SCfVrGqhjKRyXi0\">PATC 2016 for mac (balanced option)</a></h4>"),
-                 #HTML("<h4><a href=\"https://exrcsdrive.kaust.edu.sa/exrcsdrive/index.php/s/dfoNulv57Luu1kA\">PATC 2016 for linux (balanced option)</a></h4>"),
-                 #HTML("<h4><a href=\"https://exrcsdrive.kaust.edu.sa/exrcsdrive/index.php/s/dFODDwTEPrKdEJq\">PATC Source files</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/For_mac_2014.zip\">PATC 2006 for mac</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/For_linux_2014.zip\">PATC 2006 for linux</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/For_mac_2015.zip\">PATC 2016 for mac (balanced option)</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/For_linux_2015.zip\">PATC 2016 for linux (balanced option)</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/SourceCode.zip\">PATC Source files</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/For_mac_2014.zip?download=1\">PATC 2006 for mac</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/For_linux_2014.zip?download=1\">PATC 2006 for linux</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/For_mac_2015.zip?download=1\">PATC 2016 for mac (balanced option)</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/For_linux_2015.zip?download=1\">PATC 2016 for linux (balanced option)</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/SourceCode.zip?download=1\">PATC Source files</a></h4>"),
                  h3("Data Files"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/Documentation.zip\">PATC algorithm documentation (Fire <i>et al</i>., 2006)</a></h4>"),
-                 HTML("<h4><a href=\"https://s3.eu-central-1.amazonaws.com/wormbuilder.dev/Downloads/PATC/Datafiles.zip\">Pre-calculated PATC Genomic trace for 
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/Documentation.zip?download=1\">PATC algorithm documentation (Fire <i>et al</i>., 2006)</a></h4>"),
+                 HTML("<h4><a href=\"https://zenodo.org/records/24769891/files/Datafiles.zip?download=1\">Pre-calculated PATC Genomic trace for 
                       <i>C. elegans</i> ce11/WS245 (Frøkjær-Jensen <i>et al</i>., 2016)</a></h4>")
                  )
                  ),
@@ -295,27 +275,28 @@ shinyUI(
         tabPanel("About",
                  mainPanel(
                  h3("The app"),
-                 HTML("<p align=\"justify\">This website is generated via custom modified css/html code running in R via the shiny library.
-                 Different public available shiny apps from the <a href=\"https://shiny.rstudio.com/gallery/\">R-studio shiny gallery</a> were source of inspiration in the development of this app. 
-                 <br>The genome browser is produced via a custom modified script based on <a href=\"https://github.com/igvteam/igv.js/\">igv.js</a>.
-                 <br>All the templates, libraries, and programs used to produce this site are under the MIT and GNU licenses.</p>"),
+                 HTML("<p align=\"justify\">This website was generated with custom CSS and HTML code, running in R with the shiny library.
+                 Several publicly available shiny apps from the <a href=\"https://shiny.rstudio.com/gallery/\">RStudio shiny gallery</a> were a source of inspiration for its development.
+                 <br>All the templates, libraries and programs used to produce this site are under the MIT and GNU licences.</p>"),
                  h3("The PATC algorithm"),
                  HTML("<p align=\"justify\">
-                      Andrew Fire <i>et al.</i> (2006) developed the original PATC algorithm. This server uses a modified \"balanced\" PATC algorithm (Frøkjær-Jensen <i>et al</i>., 2016). This app acts as a front-end for the balanced alogirhtm which runs in the background.
+                      Andrew Fire <i>et al.</i> (2006) developed the original PATC algorithm. This server uses a modified \"balanced\" PATC algorithm (Frøkjær-Jensen <i>et al</i>., 2016).
+                      The app is a front end for the compiled PATC program, which runs in the background; its Pascal source code and compiled versions are in the Software tab.
                       </p>"),
                  h3("The Laboratory of Synthetic Genome Biology"),
                  HTML("<p align=\"justify\">
-                 The Laboratory of Synthetic Genome Biology is located in building 2 - level 3 (Ibn Al-Haytham – Above Spine) at King Abdullah University of Science and Technology (KAUST).
-                 <br><i>Contact info</i>:<br>Christian-Froekjaer Jensen, Ph.D. 
-                 <br>Assistant Professor of Bioscience
-                 <br>Laboratory of Synthetic Genome Biology
-                 <br>Email: <a href=\"mailto:cfjensen@kaust.edu.sa\">cfjensen@kaust.edu.sa</a>
-                 
+                 The Laboratory of Synthetic Genome Biology was located in building 2 - level 3 (Ibn Al-Haytham – Above Spine) at King Abdullah University of Science and Technology (KAUST).
+                 <br><i>Contact info</i>:<br>Christian Frøkjær-Jensen, Ph.D.
+                 <br>Assistant and Associate Professor of Bioscience at KAUST, 2017 to 2027
+                 <br>Email: <a href=\"mailto:christianfj@gmail.com\">christianfj@gmail.com</a>
                       </p>"),
                  h3("The people behind the app"),
                  HTML("<p align=\"justify\">
-                      The app was originally conceived by Christian Frøkjær-Jensen and implemented by <a href=\"https://www.researchgate.net/profile/Amhed_Vargas_Velazquez\">Amhed Missael Vargas Velazquez</a>.
-                      Furthermore, the PATC app is on the web thanks to Amazon Web Services (AWS) and the original efforts of the Linux and Advanced Platforms team in KAUST. 
+                      The app was conceived by Christian Frøkjær-Jensen and implemented by <a href=\"https://www.researchgate.net/profile/Amhed_Vargas_Velazquez\">Amhed Missael Vargas Velazquez</a>
+                      (<a href=\"mailto:amhed.velazquez@kaust.edu.sa\">amhed.velazquez@kaust.edu.sa</a>).
+                      It was first deployed within KAUST with the help of the IT Linux and Advanced Platforms team, and was later hosted on Amazon Web Services.
+                      The source code is archived at <a href=\"https://github.com/christianfj/PATC_2_0\">github.com/christianfj/PATC_2_0</a>, and the downloads at
+                      <a href=\"https://doi.org/10.5281/zenodo.24769891\">10.5281/zenodo.24769891</a>.
                       </p>")
         )
         )

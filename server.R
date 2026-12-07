@@ -62,11 +62,6 @@ library(Biostrings)
     updateTabsetPanel(session, "panels", newvalue)
   })
 
-    observeEvent(input$link_to_tabpanel_genome_browser, {
-    newvalue <- "Genome Browser"
-    updateTabsetPanel(session, "panels", newvalue)
-  })
-
     observeEvent(input$link_to_tabpanel_analysis, {
     newvalue <- "Analysis"
     updateTabsetPanel(session, "panels", newvalue)
@@ -504,15 +499,5 @@ library(Biostrings)
     
     #On starting, put Smu-1##########
     observeEvent(session$clientData,{init()})
-    
-    # prints actuall tab
-    observeEvent(input$panels,{
-        sendM(input$panels);
-    })
-    
-    ##function to send check tab status and change visibility of browser
-    sendM = function(x){
-      session$sendCustomMessage("igvstat-change", x)
-    }
     
   })
