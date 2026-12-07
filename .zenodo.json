@@ -1,0 +1,43 @@
+{
+  "title": "PATC app: periodic A/T clusters (PATCs) in DNA sequences",
+  "upload_type": "software",
+  "description": "<p>A Shiny app and the PATC program (Pascal source, compiled for Linux and macOS) that find periodic A/T clusters (PATCs) in DNA: non-coding sequence with clusters of A or T about every 10 bp, associated with germline expression in <i>C. elegans</i>, which helps transgenes resist silencing. The app calculates PATCs in a pasted sequence or a FASTA file with the original and the &quot;balanced&quot; algorithm, and shows pre-calculated PATC values for all <i>C. elegans</i> genes. The original algorithm is by Fire, Alcazar and Tan (2006); the balanced version is described in Fr&oslash;kj&aelig;r-Jensen et al. (2016, Cell 166:343-357). Implemented by Amhed M. Vargas-Velazquez in the Fr&oslash;kj&aelig;r-Jensen laboratory (KAUST); archived by Christian Fr&oslash;kj&aelig;r-Jensen. This release adds a Docker image (amd64 and arm64) that compiles the Pascal program from its source and is tested against the results of the original program, a Quick start for biologists, and corrections of the app's texts; the genome browser tab was removed.</p>",
+  "creators": [
+    {
+      "name": "Vargas-Velazquez, Amhed M.",
+      "affiliation": "King Abdullah University of Science and Technology (KAUST)"
+    },
+    {
+      "name": "Frøkjær-Jensen, Christian",
+      "affiliation": "King Abdullah University of Science and Technology (KAUST)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "C. elegans",
+    "PATC",
+    "periodic A/T clusters",
+    "transgene silencing",
+    "germline"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.1016/j.cell.2016.05.072",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "isSupplementedBy",
+      "identifier": "10.5281/zenodo.24769891",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "relation": "references",
+      "identifier": "10.1534/genetics.106.057364",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}

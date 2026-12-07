@@ -1,0 +1,58 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the Cell paper (the preferred citation below), and Fire et al. 2006 for the original PATC algorithm."
+title: "PATC app: periodic A/T clusters (PATCs) in DNA sequences"
+type: software
+version: 1.1.0
+date-released: 2026-12-07
+authors:
+  - family-names: "Vargas-Velazquez"
+    given-names: "Amhed M."
+    email: "amhed.velazquez@kaust.edu.sa"
+  - family-names: "Frøkjær-Jensen"
+    given-names: "Christian"
+    email: "christianfj@gmail.com"
+license: MIT
+repository-code: "https://github.com/christianfj/PATC_2_0"
+url: "https://www.wormbuilder.org/patc/"
+abstract: >-
+  A Shiny app and the PATC program (Pascal source, compiled for Linux and macOS) that find periodic A/T clusters (PATCs) in DNA:
+  non-coding sequence with clusters of A or T about every 10 bp, associated with germline expression in C. elegans, which helps
+  transgenes resist silencing. The app calculates PATCs in a pasted sequence or a FASTA file with the original and the "balanced" algorithm, and shows
+  pre-calculated PATC values for all C. elegans genes. The original algorithm is by Fire, Alcazar and Tan (2006); the balanced version is described in
+  Frøkjær-Jensen et al. (2016). The app was implemented by Amhed M. Vargas-Velazquez in the Frøkjær-Jensen laboratory (KAUST).
+preferred-citation:
+  type: article
+  authors:
+    - {family-names: "Frøkjær-Jensen", given-names: "Christian"}
+    - {family-names: "Jain", given-names: "Nimit"}
+    - {family-names: "Hansen", given-names: "Loren"}
+    - {family-names: "Davis", given-names: "M. Wayne"}
+    - {family-names: "Li", given-names: "Yongbin"}
+    - {family-names: "Zhao", given-names: "Di"}
+    - {family-names: "Rebora", given-names: "Kasper"}
+    - {family-names: "Millet", given-names: "Jonathan R. M."}
+    - {family-names: "Liu", given-names: "Xiao"}
+    - {family-names: "Kim", given-names: "Stuart K."}
+    - {family-names: "Dupuy", given-names: "Denis"}
+    - {family-names: "Jorgensen", given-names: "Erik M."}
+    - {family-names: "Fire", given-names: "Andrew Z."}
+  title: "An abundant class of non-coding DNA can prevent stochastic gene silencing in the C. elegans germline"
+  journal: "Cell"
+  volume: 166
+  start: 343
+  end: 357
+  year: 2016
+  doi: "10.1016/j.cell.2016.05.072"
+references:
+  - type: article
+    authors:
+      - {family-names: "Fire", given-names: "Andrew"}
+      - {family-names: "Alcazar", given-names: "Rebecca"}
+      - {family-names: "Tan", given-names: "Fiona"}
+    title: "Unusual DNA structures associated with germline genetic activity in Caenorhabditis elegans"
+    journal: "Genetics"
+    volume: 173
+    start: 1259
+    end: 1273
+    year: 2006
+    doi: "10.1534/genetics.106.057364"
